@@ -3,7 +3,7 @@ import { ThemedView } from '@/components/ThemedView';
 import { useHabits } from '@/context/HabitContext';
 import { Habit } from '@/types/habit';
 import React from 'react';
-import { Alert, StyleSheet, TouchableOpacity } from 'react-native';
+import { Alert, Platform, StyleSheet, TouchableOpacity } from 'react-native';
 
 interface HabitCardProps {
   habit: Habit;
@@ -26,24 +26,41 @@ export const HabitCard: React.FC<HabitCardProps> = ({ habit, onEdit }) => {
   };
 
   const handleDelete = () => {
-    Alert.alert(
-      'Delete Habit',
-      `Are you sure you want to delete "${habit.name}"?`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        { 
-          text: 'Delete', 
-          style: 'destructive',
-          onPress: async () => {
-            try {
-              await deleteHabit(habit.id);
-            } catch (error) {
-              Alert.alert('Error', 'Failed to delete habit. Please try again.');
-            }
+    if (Platform.OS === 'web') {
+      // Use browser confirm for web
+      const confirmed = window.confirm(`Are you sure you want to delete "${habit.name}"?`);
+      
+      if (confirmed) {
+        performDelete();
+      }
+    } else {
+      // Use React Native Alert for mobile
+      Alert.alert(
+        'Delete Habit',
+        `Are you sure you want to delete "${habit.name}"?`,
+        [
+          { text: 'Cancel', style: 'cancel' },
+          { 
+            text: 'Delete', 
+            style: 'destructive',
+            onPress: performDelete
           }
-        }
-      ]
-    );
+        ]
+      );
+    }
+  };
+
+  const performDelete = async () => {
+    try {
+      await deleteHabit(habit.id);
+    } catch (error) {
+      console.error('Error deleting habit:', error);
+      if (Platform.OS === 'web') {
+        alert('Failed to delete habit. Please try again.');
+      } else {
+        Alert.alert('Error', 'Failed to delete habit. Please try again.');
+      }
+    }
   };
 
   return (
