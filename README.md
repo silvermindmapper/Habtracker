@@ -2,6 +2,8 @@
 
 A habit tracking application built with React Native and Expo.
 
+🔗 **Repository**: [https://github.com/silvermindmapper/Habtracker](https://github.com/silvermindmapper/Habtracker)
+
 ## Scope
 
 - Be able to add a daily habit I want to track
