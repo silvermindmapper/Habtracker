@@ -1,50 +1,51 @@
-# Welcome to your Expo app 👋
+# Habtracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A habit tracking application built with React Native and Expo.
 
-## Get started
+## Scope
 
-1. Install dependencies
+- Be able to add a daily habit I want to track
+- Be able to track the habit for a day
+- Be able to view the history of the habit
+- See the streak for that habit
+- Be able to edit/delete habits
 
+## Tech Stack
+
+- React Native
+- Expo
+- Typescript
+- Firebase
+
+## Environment Setup
+
+1. Copy `.env.example` to `.env`:
    ```bash
-   npm install
+   cp .env.example .env
    ```
 
-2. Start the app
+2. Fill in your Firebase configuration in `.env`:
+   - Get your Firebase config from the Firebase Console
+   - Replace all placeholder values with your actual Firebase project details
 
+3. Start the development server:
    ```bash
-   npx expo start
+   npm start
    ```
 
-In the output, you'll find options to open the app in a
+## Environment Variables
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+The app uses the following environment variables (all prefixed with `EXPO_PUBLIC_`):
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- `FIREBASE_API_KEY` - Your Firebase API key
+- `FIREBASE_AUTH_DOMAIN` - Your Firebase auth domain
+- `FIREBASE_PROJECT_ID` - Your Firebase project ID
+- `FIREBASE_STORAGE_BUCKET` - Your Firebase storage bucket
+- `FIREBASE_MESSAGING_SENDER_ID` - Your Firebase messaging sender ID
+- `FIREBASE_APP_ID` - Your Firebase app ID
+- `FIREBASE_MEASUREMENT_ID` - Your Firebase analytics measurement ID
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+##Advanced Features
+- Notifications
+- Add habits to different categories
+- Support different habit formations (daily, weekly, specific days)
